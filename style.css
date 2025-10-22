@@ -1,0 +1,107 @@
+/* ===== Reset and Base ===== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  font-family: 'Orbitron', system-ui, sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  background: radial-gradient(circle at center, #050505 0%, #010101 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+/* ===== Input Box Container ===== */
+.box {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: 100%;
+  max-width: 400px;
+}
+
+/* ===== Input Field ===== */
+.input {
+  width: 100%;
+  background: rgba(0, 0, 0, 0.4);
+  border: 2px solid #0ff;
+  color: #0ff;
+  font-size: clamp(18px, 4vw, 24px);
+  padding: 16px 60px 16px 20px;
+  border-radius: 12px;
+  outline: none;
+  letter-spacing: 1.5px;
+  transition: 0.3s ease;
+  box-shadow: 0 0 15px #0ff8, inset 0 0 8px #0ff3;
+}
+
+/* Placeholder styling */
+.input::placeholder {
+  color: #0ff8;
+  text-shadow: 0 0 5px #0ff6;
+  opacity: 0.8;
+  transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+
+/* Placeholder focus/hover effect */
+.input:focus::placeholder,
+.input:hover::placeholder {
+  color: #f0f;
+  text-shadow: 0 0 10px #f0f9;
+}
+
+/* Hover & Focus border effects */
+.input:hover, 
+.input:focus {
+  border-color: #f0f;
+  color: #fff;
+  box-shadow: 0 0 20px #f0f, inset 0 0 12px #f0f4;
+}
+
+/* ===== Icon ===== */
+.icon {
+  font-size: clamp(20px, 5vw, 28px);
+  color: #0ff;
+  position: absolute;
+  right: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+/* Hover/active effect */
+.icon:hover {
+  color: #f0f;
+  text-shadow: 0 0 15px #f0f;
+}
+
+/* ===== Neon Animation on Focus ===== */
+@keyframes neonPulse {
+  0% { box-shadow: 0 0 10px #0ff, inset 0 0 5px #0ff; }
+  50% { box-shadow: 0 0 20px #f0f, inset 0 0 10px #f0f; }
+  100% { box-shadow: 0 0 10px #0ff, inset 0 0 5px #0ff; }
+}
+
+.input:focus {
+  animation: neonPulse 1.5s infinite alternate;
+}
+
+/* ===== Responsive Behavior ===== */
+@media (max-width: 480px) {
+  .box {
+    max-width: 90%;
+  }
+
+  .input {
+    padding: 14px 50px 14px 16px;
+    font-size: 16px;
+  }
+
+  .icon {
+    right: 14px;
+  }
+}
